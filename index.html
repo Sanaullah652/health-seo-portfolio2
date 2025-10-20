@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanaullah - Elite Health SEO Consultant Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /*
+        * 1. CSS Variable Definitions (Custom Professional Palette)
+        */
+        :root {
+            --primary-color: #0056b3; /* Deep Navy Blue (Authority) */
+            --secondary-color: #20c997; /* Teal/Mint Green (Success/Health) */
+            --dark-color: #343a40; /* Dark text/background elements */
+            --light-color: #f4f7f6; /* Soft light gray background */
+            --white-color: #ffffff;
+            --text-color: #495057;
+            --header-font: 'Playfair Display', serif;
+            --body-font: 'Roboto', sans-serif;
+            --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-deep: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        /*
+        * 2. Global Styles & Reset
+        */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--body-font);
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white-color);
+            position: relative;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: color 0.3s;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--header-font);
+            color: var(--dark-color);
+            margin-bottom: 0.5em;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            overflow: hidden;
+            padding: 40px 0;
+            position: relative; 
+            z-index: 10; /* Ensures content is on top of particles */
+        }
+
+        /*
+        * 3. Header & Navigation (Sticky)
+        */
+        header {
+            background: var(--dark-color);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-deep);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        header h1 {
+            color: var(--secondary-color);
+            font-size: 1.6em;
+            margin: 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s, border-bottom 0.3s;
+            padding: 5px 0;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        /*
+        * 4. Utility Classes & Buttons
+        */
+        .text-center { text-align: center; }
+        .section-padding { padding: 80px 0; }
+        .bg-light { background: var(--light-color); }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            font-weight: 700;
+            margin: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-color);
+        }
+
+        .btn:hover {
+            background: #004499; /* Darker Primary */
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-deep);
+        }
+        .btn-secondary:hover {
+            background: #1aa079; /* Darker Secondary */
+        }
+
+        /*
+        * 5. Hero Section
+        */
+        #home {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://placehold.co/1200x800/20c997/ffffff?text=Health+SEO+Background') no-repeat center center/cover;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        #home .hero-content {
+            max-width: 900px;
+        }
+
+        #home h1 {
+            font-size: 3.8em;
+            color: var(--white-color);
+            margin-bottom: 10px;
+        }
+
+        #home p {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        
+        /*
+        * 6. Services & General Grids
+        */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .card {
+            padding: 30px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: var(--white-color);
+            box-shadow: var(--shadow-subtle);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-deep);
+        }
+        
+        .card h3 {
+            color: var(--primary-color);
+            font-size: 1.4em;
+        }
+        .card .icon {
+            font-size: 2em;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+
+        /*
+        * 7. PORTFOLIO & PROOF SECTION (CRITICAL SECTION)
+        */
+        #portfolio {
+            background: var(--light-color);
+        }
+
+        #portfolio .proof-item {
+            padding: 20px;
+            background: var(--white-color);
+            border-radius: 10px;
+            border: 1px solid #eee;
+            text-align: left;
+            transition: all 0.3s;
+        }
+        
+        #portfolio .proof-item:hover {
+            box-shadow: 0 0 0 4px var(--secondary-color); /* Bright hover border */
+        }
+
+        #portfolio h3 {
+            color: var(--dark-color);
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        #portfolio .placeholder-image {
+            height: 150px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9em;
+            color: var(--primary-color);
+            font-weight: 700;
+            text-align: center;
+            border: 1px dashed #ccc;
+        }
+        
+        #portfolio .placeholder-image.pdf-icon {
+            font-size: 3em;
+            /* Placeholder for PDF icon */
+            content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%230056b3"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v4h4v12H6z"/></svg>');
+            background-color: transparent;
+            height: 80px;
+        }
+
+        /*
+        * 8. Daily Insights
+        */
+        #insights {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        #insights h2 {
+            color: white;
+        }
+
+        .insight-content {
+            font-style: italic;
+            font-size: 1.2em;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-radius: 8px;
+        }
+
+        /*
+        * 9. Footer (Contact Info & Links)
+        */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        footer p {
+            margin-bottom: 15px;
+        }
+
+        footer a {
+            color: var(--secondary-color);
+            margin: 0 10px;
+        }
+
+        /*
+        * 10. FALLING PARTICLE EFFECT (Subtle Data Points)
+        */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none; 
+            z-index: 1; /* Positioned behind content */
+            background-color: var(--white-color); 
+        }
+        
+        .particle {
+            position: absolute;
+            background-color: rgba(0, 86, 179, 0.2); /* Faint Primary Blue */
+            border-radius: 50%;
+            animation: fall linear infinite;
+            opacity: 0; 
+        }
+
+        /* Keyframe animation for falling and fading */
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) scale(0.5); 
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.3; /* Subtle visibility */
+            }
+            85% {
+                opacity: 0.2;
+            }
+            100% {
+                transform: translateY(100vh) scale(1.2); 
+                opacity: 0; 
+            }
+        }
+
+        /*
+        * 11. Media Queries for Responsiveness
+        */
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+                padding: 10px 20px;
+            }
+
+            nav ul {
+                margin-top: 10px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            #home h1 {
+                font-size: 2.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particles-container">
+        </div>
+    
+    <header>
+        <div class="container">
+            <h1>Sanaullah <span>| Health SEO Consultant</span></h1>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Proof</a></li>
+                    <li><a href="#case-studies">Results</a></li>
+                    <li><a href="#insights">Insights</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home">
+        <div class="hero-content">
+            <h1>The Blueprint for Health Authority Online.</h1>
+            <p>Certified SEO Strategist Specializing in High-Authority Guest Posting and E-E-A-T Optimization.</p>
+            <a href="#portfolio" class="btn btn-secondary">View Proof & Case Studies</a>
+            <a href="mailto:seosolutionshub1@gmail.com" class="btn">Start Your Audit Inquiry</a>
+        </div>
+    </section>
+
+    <section id="services" class="section-padding text-center">
+        <div class="container">
+            <h2>Specialized Services for HealthTech Dominance</h2>
+            <p>We build Google Trust using the 3 Pillars of HealthTech Dominance.</p>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="icon">💻</div>
+                    <h3>Pillar 1: Technical Foundation</h3>
+                    <p>Perfect site health, lightning-fast Core Web Vitals, and precise **Schema Markup** to help search engines understand your authority.</p>
+                </div>
+                <div class="card">
+                    <div class="icon">🧑‍⚕️</div>
+                    <h3>Pillar 2: E-E-A-T Authority</h3>
+                    <p>Demonstrating **Expertise, Experience, Authoritativeness, and Trust** via author verification and transparent source attribution.</p>
+                </div>
+                <div class="card">
+                    <div class="icon">🔗</div>
+                    <h3>Pillar 3: High-Authority Links</h3>
+                    <p>Securing powerful backlinks from highly-trusted medical and institutional sources via strategic **Institutional Digital PR** campaigns.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="portfolio" class="section-padding bg-light text-center">
+        <div class="container">
+            <h2>Immediate Proof: Audits, Strategies, & Results</h2>
+            <p>Analyze the tangible proof of our strategic approach to health SEO and E-E-A-T optimization.</p>
+            
+            <div class="grid-3" style="margin-top: 40px;">
+
+                <div class="proof-item">
+                    <div class="placeholder-image pdf-icon" aria-label="PDF Icon"></div>
+                    <h3>E-E-A-T Audit Diagnostic (PDF)</h3>
+                    <p style="font-size: 0.9em; margin-bottom: 15px;">Findings indicate strong **Expertise** but significant structural gaps in demonstrating **Authoritativeness** and **Trustworthiness** signals. Key recommendations include implementing **Verified Author Bios** and targeting **Digital PR**.</p>
+                    <a href="#AuditPDFLink" class="btn" style="width: 100%; margin: 0; display: block;" target="_blank">
+                        Download Report Summary
+                    </a>
+                </div>
+
+                <div class="proof-item">
+                    <div class="placeholder-image">
+                        TRAFFIC RECOVERY GRAPH <br> (1.38M Impressions)
+                    </div>
+                    <h3>Case Study: 1.38 Million Impressions Growth</h3>
+                    <p style="font-size: 0.9em; margin-bottom: 15px;">Detailed reversal of a Google Core Update hit: **45% Traffic Loss Reversed by Technical E-E-A-T Strategy** over a 6-month period.</p>
+                    <a href="#" class="btn btn-secondary" style="width: 100%; margin: 0; display: block;">
+                        View Case Details
+                    </a>
+                </div>
+
+                <div class="proof-item">
+                    <div class="placeholder-image">
+                        3 PILLARS STRATEGY BLUEPRINT
+                    </div>
+                    <h3>Full-Stack Health SEO Strategy Blueprint</h3>
+                    <p style="font-size: 0.9em; margin-bottom: 15px;">A concise visual summary of the strategy: **Building Google Trust (E-E-A-T)** via the three pillars for HealthTech Dominance.</p>
+                    <a href="#" class="btn" style="width: 100%; margin: 0; display: block;" target="_blank">
+                        View Strategy Overview
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="case-studies" class="section-padding text-center">
+        <div class="container">
+            <h2>Additional Proven Results</h2>
+            <p>Quick metrics illustrating high-value client successes.</p>
+            <div class="grid-3" style="margin-top: 40px;">
+                <div class="card" style="border-left: 5px solid var(--secondary-color);">
+                    <h3>+150% Leads</h3>
+                    <p>Qualified lead form submissions achieved for a Wellness Clinic within 6 months via targeted local and content SEO.</p>
+                </div>
+                <div class="card" style="border-left: 5px solid var(--primary-color);">
+                    <h3>Top 5 B2B Keywords</h3>
+                    <p>Secured first-page ranking for 5 high-competition keywords for a Medical SaaS platform, driving consistent demo requests.</p>
+                </div>
+                <div class="card" style="border-left: 5px solid var(--secondary-color);">
+                    <h3>Massive DA Lift</h3>
+                    <p>Significant domain authority growth by securing 25+ high-quality backlinks in 90 days for a Telehealth Startup.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="insights" class="section-padding" style="background: var(--primary-color);">
+        <div class="container text-center">
+            <h2>Daily Health SEO Insight</h2>
+            <div class="insight-content">
+                <p>"For YMYL content, establishing **E-E-A-T (Experience, Expertise, Authoritativeness, and Trustworthiness)** isn't optional—it's the foundation. Always ensure content is reviewed by a credible source, and that authors have a clear, linked bio showing their verifiable credentials."</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding bg-light text-center">
+        <div class="container">
+            <h2>Ready to Scale Your Health Business? Let's Talk.</h2>
+            <p>Connect through your preferred platform or contact method below to discuss your SEO needs.</p>
+            
+            <div style="margin: 30px 0;">
+                <a href="https://www.upwork.com/services/product/marketing-high-authority-guest-posts-on-da-50-websites-1903991003465877425?ref=project_share&tier=0" class="btn btn-secondary" target="_blank">👤 Upwork SEO Service</a>
+                <a href="https://www.upwork.com/freelancers/~01e27207c39adf0230?mp_source=share" class="btn" target="_blank">🧑‍💼 Upwork Profile</a>
+                <a href="https://www.peopleperhour.com/freelancer/sanaullah-s_e_o-guest-posting-and-s-e-o-expert-zyyxqaaz" class="btn btn-secondary" target="_blank">💼 PeoplePerHour Profile</a>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <p>For SEO Inquiry or Audit: **<a href="mailto:seosolutionshub1@gmail.com">seosolutionshub1@gmail.com</a>**</p>
+                <p>WhatsApp: **<a href="https://wa.me/3107277024" target="_blank">+3107277024</a>**</p>
+                <p>Connect with me:
+                    <a href="www.linkedin.com/in/sanaullah-s-e-o-a11b50326" target="_blank">LinkedIn</a> |
+                    <a href="https://www.facebook.com/share/1AvCi3qHVf/" target="_blank">Facebook Page</a> 
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container" style="padding: 10px 0;">
+            <p>&copy; 2025 Sanaullah - Health SEO Consultant. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const particlesContainer = document.querySelector('.particles-container');
+        const particleCount = 20; // Subtle density
+
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+
+            // Random size between 2px and 4px
+            const size = Math.random() * 2 + 2; 
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+
+            // Random horizontal position
+            particle.style.left = `${Math.random() * 100}vw`;
+
+            // Random duration (6s to 12s) for subtle speed variation
+            const duration = Math.random() * 6 + 6; 
+            particle.style.animationDuration = `${duration}s`;
+
+            // Random delay to stagger the appearance (0s to 6s)
+            particle.style.animationDelay = `${Math.random() * 6}s`; 
+            
+            particlesContainer.appendChild(particle);
+
+            // Remove and re-create particle when animation ends to loop the effect
+            particle.addEventListener('animationend', () => {
+                particle.remove();
+                particlesContainer.appendChild(createParticle()); 
+            });
+
+            return particle;
+        }
+
+        function initParticles() {
+            particlesContainer.innerHTML = '';
+            for (let i = 0; i < particleCount; i++) {
+                const particle = createParticle();
+                
+                // Set initial Y position to a random value to stagger the start
+                const initialY = -Math.random() * 100; 
+                particle.style.transform = `translateY(${initialY}vh)`;
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', initParticles);
+    </script>
+
+</body>
+</html>
